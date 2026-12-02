@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101018"><meta name="description" content="Live rooftop arena. Hold to bend time. Release to cut.">
+<title>Roofline / chain-dash arcade</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+<header class="mast">
+  <div class="brand"><div class="mark">∕∕</div><div><div class="eyebrow">NIGHT SHIFT ARCADE <span>／</span> 01</div><h1>ROOFLINE<span>↘︎</span></h1></div></div>
+  <div class="utilities"><button id="sound" aria-pressed="true" title="Toggle sound" aria-label="Toggle sound">SOUND <span>ON</span></button><button id="pause" aria-pressed="false" title="Pause" aria-label="Pause">Ⅱ</button></div>
+</header>
+<div class="hud">
+  <div class="readout"><small>WAVE</small><strong id="wave">01</strong></div>
+  <div class="readout"><small>DRONES LEFT</small><strong id="remaining">–</strong></div>
+  <div class="readout integrity"><small>INTEGRITY</small><div id="health" aria-label="Integrity"></div></div>
+  <div class="readout score"><small>SCORE</small><strong id="score">0000</strong></div>
+</div>
+<section class="field" aria-label="Arena">
+  <canvas id="arena" aria-label="Live rooftop arena. Hold and aim at a target, then release to dash."></canvas>
+  <div class="frame"></div><div class="live"><i></i> LIVE FEED</div><div id="combo" class="combo" aria-hidden="true"></div>
+  <div class="overlay" id="overlay" hidden></div>
+</section>
+<footer class="foot">
+  <div class="keys"><span><b>01</b> Hold to slow</span><span><b>02</b> Drag to aim</span><span><b>03</b> Release to cut</span></div>
+  <div class="reset"><i></i><span id="dash-status">DASH READY</span></div>
+</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

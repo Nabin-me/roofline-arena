@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {CARDS,addUpgrade,drawCards,dashMods,dashPath,chainTargets} from '../upgrades.js';
+const base={},r=addUpgrade(base,'ricochet'), bounds={x:0,y:0,w:100,h:100};
+assert.equal(Object.keys(base).length,0);
+assert.equal(r.ricochet,1);
+for(let i=0;i<100;i++) assert.equal(new Set(drawCards({ricochet:3})).size,3);
+assert.equal(drawCards({},()=>1).length,3);
+for(const c of CARDS) assert.notDeepEqual(dashMods(addUpgrade(base,c.id)),dashMods());
+assert.deepEqual(dashPath({x:50,y:50},{x:1,y:0},80,bounds),[{x:50,y:50},{x:100,y:50}]);
+const p=dashPath({x:50,y:50},{x:1,y:0},80,bounds,r);assert.equal(p.length,3);assert.ok(Math.abs(p[2].x-52.4)<1e-8);
+const q=dashPath({x:100,y:50},{x:1,y:0},50,bounds,r);assert.ok(Math.abs(q.at(-1).x-39)<1e-8);
+const corner=dashPath({x:90,y:90},{x:1,y:1},30,bounds,r);assert.equal(corner.length,3);assert.ok(corner.at(-1).x<100);assert.equal(corner.at(-1).x,corner.at(-1).y);
+const ob={id:0,x:0,y:0}, e1={id:1,x:90,y:0}, e2={id:2,x:180,y:0};
+assert.deepEqual(chainTargets(ob,[ob,e2,{x:1,y:0,alive:false},e1],3,100),[e1,e2]);
+console.log('Upgrade draft, stacking, all five modifiers, wall/corner ricochet and chained targets pass.');
